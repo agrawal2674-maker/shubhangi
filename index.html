@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Shubhangi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<!-- Web accent photos are from Unsplash (free to use under the Unsplash License). -->
+<style>
+  :root{
+    --paper:#fdf8f1; --paper-edge:#efe3d3; --ink:#3a2a2a; --muted:#8a6f6a;
+    --rose:#b4475a; --rose-soft:#f3d6d8; --gold:#c39a52; --bg1:#f7dfe0; --bg2:#efe4f2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:radial-gradient(1200px 800px at 20% 10%,var(--bg1),transparent 60%),
+               radial-gradient(1000px 700px at 90% 90%,var(--bg2),transparent 60%),#f6ece8;
+    color:var(--ink); font-family:"Cormorant Garamond",Georgia,serif;
+    overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:100svh; padding:12px 16px; -webkit-tap-highlight-color:transparent;
+  }
+  /* floating hearts */
+  .float{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .float span{position:absolute;bottom:-40px;color:var(--rose);opacity:.18;animation:rise linear infinite;font-size:18px}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+
+  .stage{position:relative;z-index:1;perspective:2200px;width:min(100%,440px);height:min(calc(100svh - 92px),780px)}
+  .leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;
+        transition:transform .95s cubic-bezier(.6,.05,.3,1),opacity .35s ease .6s;cursor:pointer}
+  .leaf.flipped{transform:rotateY(-178deg);opacity:0;pointer-events:none}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px 14px 14px 6px;
+        background:var(--paper);overflow:hidden;
+        box-shadow:0 1px 0 var(--paper-edge),inset 10px 0 18px -12px rgba(90,40,50,.25)}
+  .stage::before{content:"";position:absolute;inset:0;border-radius:6px 14px 14px 6px;box-shadow:0 18px 40px rgba(90,40,50,.2),4px 4px 0 -1px #f1e6d8,8px 8px 0 -2px #eadcca}
+  .back{transform:rotateY(180deg);background:linear-gradient(90deg,#f4ebdf,var(--paper))}
+  .page{position:absolute;inset:0;display:flex;flex-direction:column;padding:18px 18px 16px}
+  .page::after{content:"";position:absolute;inset:8px;border:1px solid rgba(195,154,82,.35);border-radius:4px 10px 10px 4px;pointer-events:none}
+
+  .photo{flex:0 0 46%;border-radius:4px;overflow:hidden;background:var(--rose-soft);position:relative}
+  .long .photo{flex-basis:36%}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .label{margin:14px 4px 6px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:10px}
+  .label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(195,154,82,.5),transparent)}
+  .text{flex:1;overflow:auto;padding:0 4px 4px;font-size:clamp(16px,2.25vh,20px);line-height:1.45}
+  .text{display:flex;flex-direction:column}
+  .text p:first-child{margin-top:auto}.text p:last-child{margin-bottom:auto}
+  .text p+p{margin-top:.5em}
+  .text p:first-child::first-letter{font-size:2.1em;float:left;line-height:.9;padding:4px 6px 0 0;color:var(--rose)}
+
+  /* cover */
+  .cover .page{align-items:center;justify-content:center;text-align:center;padding:28px;background:
+     radial-gradient(circle at 50% 0%,#fff 0,transparent 70%),var(--paper)}
+  .arch{width:68%;aspect-ratio:3/4;border-radius:999px 999px 8px 8px;overflow:hidden;border:5px solid #fff;
+        box-shadow:0 0 0 1px var(--gold),0 12px 26px rgba(90,40,50,.2)}
+  .arch img{width:100%;height:100%;object-fit:cover}
+  .cover h1{font-weight:500;font-size:clamp(26px,4vh,36px);line-height:1.15;margin-top:22px}
+  .cover h1 em{color:var(--rose);font-style:italic;display:block;font-size:1.25em}
+  .hint{margin-top:16px;font-size:14px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+
+  /* collage */
+  .collage{flex:0 0 40%;position:relative}
+  .pol{position:absolute;width:48%;aspect-ratio:3/4;background:#fff;padding:6px 6px 22px;box-shadow:0 6px 16px rgba(60,30,30,.2)}
+  .pol img{width:100%;height:100%;object-fit:cover}
+  .pol img[src*="8182"]{object-position:15% 50%}
+  .pol:nth-child(1){left:2%;top:6%;transform:rotate(-8deg)}
+  .pol:nth-child(2){left:27%;top:0;transform:rotate(3deg);z-index:2}
+  .pol:nth-child(3){right:2%;top:8%;transform:rotate(10deg)}
+
+  /* birthday card illustration */
+  .bday{flex:0 0 46%;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#fbe9ea,#f6eee2);border-radius:4px}
+  .bday svg{width:70%;height:auto}
+
+  /* proposal */
+  .proposal .page{align-items:center;text-align:center;justify-content:center;padding:24px}
+  .proposal .collage{flex:0 0 auto;width:100%;height:42%}
+  .proposal h2{font-weight:500;font-size:clamp(30px,5vh,44px);color:var(--rose);font-style:italic;margin-top:8px}
+  .btns{display:flex;gap:14px;margin-top:18px;position:relative;min-height:52px;justify-content:center;width:100%}
+  .btn{font:600 18px "Cormorant Garamond",serif;border:none;border-radius:999px;padding:12px 30px;cursor:pointer;transition:transform .2s}
+  .yes{background:var(--rose);color:#fff;box-shadow:0 8px 18px rgba(180,71,90,.35)}
+  .yes:hover{transform:scale(1.06)}
+  .no{background:#fff;color:var(--muted);border:1px solid var(--paper-edge);position:relative;transition:left .25s,top .25s}
+  .sig{font-family:Caveat,cursive;font-size:26px;color:var(--ink);margin-top:14px}
+  .yay{display:none;font-family:Caveat,cursive;font-size:34px;color:var(--rose);margin-top:16px}
+  .said-yes .btns{display:none}.said-yes .yay{display:block}
+
+  /* nav */
+  .nav{position:relative;z-index:1;display:flex;align-items:center;gap:18px;margin-top:14px;color:var(--muted);font-size:15px}
+  .nav button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(180,71,90,.3);background:rgba(255,255,255,.7);
+              color:var(--rose);font-size:20px;cursor:pointer;display:grid;place-items:center}
+  .nav button:disabled{opacity:.3;cursor:default}
+  #count{min-width:110px;text-align:center;letter-spacing:.06em}
+  canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<div class="float" id="float"></div>
+<div class="stage" id="stage"></div>
+<div class="nav">
+  <button id="prev" aria-label="Previous page">&#8249;</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Next page">&#8250;</button>
+</div>
+<canvas id="fx"></canvas>
+
+<script>
+const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`;
+const reasons = [
+  {img:"images/7968.jpg", t:["I really like being with her. Even when we are fighting, I feel like I want to stay close to her. I feel I could be myself around her."]},
+  {img:"images/8126.jpg", t:["I like that I can hear her scold me. People generally are scared of me, but she is not. I like that."]},
+  {img:"images/7966.jpg", t:["I like that she is so courageous and can speak her mind. I respect her for sharing what she is feeling without worrying about the consequences."]},
+  {img:"images/8182.jpg", long:1, t:["I like that I cannot bear to see her cry. Something happened to me both times she started crying. I felt my gut told me at that moment that I want to take care of her. I want to provide for her. I am ready to take responsibility for her."]},
+  {img:"images/8023.jpg", long:1, t:["I like that she is so sincere and disciplined about her work. While I do think she is laid back, I feel I could rely on her to put in the effort when there is a stressful situation or when life demands it.","I like that I am able to see her as an extension of me. Like she could be my support in difficult times."]},
+  {img:"images/8008.jpg", t:["I like that she is fun, extroverted and loud. I feel we would balance each other in a very good way."]},
+  {collage:["images/7966.jpg","images/8126.jpg","images/8182.jpg"], long:1, t:["I like that I am so attracted to her. That I find myself looking at her photos multiple times a day. That I would rather delete an important photo on my phone than delete her photo, if there is a space constraint."]},
+  {img:U("photo-1605302977140-6572a4421aef"), long:1, t:["I was doubting her values. I was so wrong. I like that she has such a nice bond with her chachu and that she trusts them so much.","I like that while she cribs about her parents, she loves them so much. That she wants to make them enjoy life. I like that she thinks about her parents\u2019 happiness to such an extent."]},
+  {img:"images/8176.jpg", t:["While being modern, I like that she says that she wants to be dependent on her partner."]},
+  {ill:"hills", t:["I like that we have different interests on the surface level but the same interests at the core. I believe we both would be active, would want to go out and do stuff on weekends rather than sitting on our couch."]},
+  {ill:"diya", t:["I like that she is religious. I thought she was not."]},
+  {ill:"car", t:["I like that we both like adrenaline. We both like to drive fast. It feels like she would be open to fun and adventure and would not limit me."]},
+  {bday:1, t:["I like that she made me a birthday card."]},
+  {ill:"globe", t:["I like that I am excited to marry her and to be with her. I like that I am excited about travelling the world with her."]},
+];
+
+const N = reasons.length;
+const pad = n => String(n).padStart(2,"0");
+const bdaySVG = `<svg viewBox="0 0 200 160" aria-hidden="true">
+  <path d="M30 30 L100 18 L100 142 L30 130 Z" fill="#fff" stroke="#c39a52" stroke-width="1.5"/>
+  <path d="M100 18 L170 30 L170 130 L100 142 Z" fill="#fdf3ee" stroke="#c39a52" stroke-width="1.5"/>
+  <path d="M65 70c-8-12-26-4-18 10l18 18 18-18c8-14-10-22-18-10z" fill="#b4475a"/>
+  <text x="135" y="62" text-anchor="middle" font-family="Caveat" font-size="18" fill="#3a2a2a">Happy</text>
+  <text x="135" y="84" text-anchor="middle" font-family="Caveat" font-size="18" fill="#3a2a2a">Birthday</text>
+  <path d="M118 100 q17 10 34 0" stroke="#b4475a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="50" cy="115" r="3" fill="#c39a52"/><circle cx="80" cy="40" r="2.5" fill="#c39a52"/><circle cx="155" cy="118" r="3" fill="#b4475a"/>
+</svg>`;
+
+const R="#b4475a", G="#c39a52", I="#3a2a2a", P="#f3b6c0";
+const ILL = {
+hills:`<svg viewBox="0 0 220 160" aria-hidden="true">
+  <circle cx="168" cy="44" r="16" fill="#f6d7a8"/>
+  <path d="M0 130 L60 58 L95 98 L130 52 L220 130 Z" fill="#e8c9c4"/>
+  <path d="M60 58 L72 72 L64 70 L56 76 L50 70 Z M130 52 L143 68 L134 65 L125 72 L118 66 Z" fill="#fff"/>
+  <path d="M0 160 L0 122 Q55 100 110 120 T220 112 L220 160 Z" fill="#d79aa3"/>
+  <path d="M0 160 Q70 128 140 146 T220 140 L220 160 Z" fill="${R}" opacity=".85"/>
+  <path d="M95 160 Q110 140 104 124" stroke="#fdf8f1" stroke-width="3" fill="none" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <g transform="translate(96 104)" fill="${I}"><circle cx="0" cy="0" r="3.2"/><path d="M-3 4 h6 l2 12 h-3 l-2 -7 -2 7 h-3 z"/></g>
+  <g transform="translate(110 106)" fill="${R}"><circle cx="0" cy="0" r="3"/><path d="M-3 4 h6 l3 12 h-12 z"/></g>
+  <path d="M40 36 q4 -4 8 0 q4 -4 8 0" stroke="${I}" stroke-width="1.4" fill="none"/><path d="M78 26 q3 -3 6 0 q3 -3 6 0" stroke="${I}" stroke-width="1.2" fill="none"/>
+</svg>`,
+diya:`<svg viewBox="0 0 220 160" aria-hidden="true">
+  <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="110" cy="70" r="58" fill="url(#glow)"/>
+  <path d="M110 34 C98 52 100 70 110 76 C120 70 122 52 110 34 Z" fill="#f4a340"/>
+  <path d="M110 48 C104 58 105 68 110 72 C115 68 116 58 110 48 Z" fill="#ffe3a3"/>
+  <path d="M60 88 Q110 78 160 88 Q150 122 110 124 Q70 122 60 88 Z" fill="${R}"/>
+  <path d="M60 88 Q110 98 160 88" stroke="${G}" stroke-width="3" fill="none"/>
+  <g fill="${G}"><circle cx="85" cy="106" r="3"/><circle cx="110" cy="110" r="3"/><circle cx="135" cy="106" r="3"/></g>
+  <g fill="${P}"><circle cx="40" cy="132" r="5"/><circle cx="52" cy="138" r="5"/><circle cx="168" cy="132" r="5"/><circle cx="180" cy="138" r="5"/></g>
+  <path d="M30 142 H190" stroke="${G}" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+</svg>`,
+car:`<svg viewBox="0 0 220 160" aria-hidden="true">
+  <path d="M0 128 H220 V160 H0 Z" fill="#e8d6cc"/>
+  <path d="M10 144 H40 M70 144 H100 M130 144 H160 M190 144 H220" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="${G}" stroke-width="2.5" stroke-linecap="round"><path d="M8 92 H40"/><path d="M0 104 H34"/><path d="M14 116 H44"/></g>
+  <path d="M52 118 L56 98 Q60 90 72 88 L96 74 Q104 70 116 70 H140 Q152 70 162 80 L174 90 Q194 92 198 104 L200 118 Z" fill="${R}"/>
+  <path d="M100 78 Q106 75 116 75 H126 V90 H86 Z M132 75 H140 Q148 75 156 84 L160 90 H132 Z" fill="#fdf8f1" opacity=".9"/>
+  <circle cx="84" cy="120" r="13" fill="${I}"/><circle cx="84" cy="120" r="5" fill="#e8d6cc"/>
+  <circle cx="170" cy="120" r="13" fill="${I}"/><circle cx="170" cy="120" r="5" fill="#e8d6cc"/>
+  <path d="M110 62 c-3-5 -10-2 -7 3 l7 7 7-7 c3-5 -4-8 -7-3z" fill="${R}"/>
+  <path d="M190 100 h8" stroke="#ffe3a3" stroke-width="4" stroke-linecap="round"/>
+</svg>`,
+globe:`<svg viewBox="0 0 220 160" aria-hidden="true">
+  <circle cx="110" cy="84" r="52" fill="#f3e4e0" stroke="${G}" stroke-width="2"/>
+  <ellipse cx="110" cy="84" rx="22" ry="52" fill="none" stroke="${G}" stroke-width="1.2"/>
+  <path d="M58 84 H162 M66 58 H154 M66 110 H154" stroke="${G}" stroke-width="1.2"/>
+  <path d="M84 50 q10 -6 20 2 q-4 10 -14 10 q-8 6 -12 -2 z M118 70 q14 -4 22 6 q-2 16 -14 22 q-10 -4 -8 -16 z M86 96 q10 2 12 12 q-6 10 -14 4 z" fill="#d79aa3"/>
+  <path d="M30 120 Q60 20 180 34" stroke="${R}" stroke-width="2" fill="none" stroke-dasharray="5 6" stroke-linecap="round"/>
+  <g transform="translate(184 32) rotate(12)" fill="${R}"><path d="M-14 0 L14 -2 L18 0 L14 2 Z"/><path d="M0 -1 L-6 -12 L-2 -12 L6 -1 Z M0 1 L-6 12 L-2 12 L6 1 Z"/></g>
+  <path d="M30 128 c-4-7 -14-3 -10 4 l10 10 10-10 c4-7 -6-11 -10-4z" fill="${R}"/>
+</svg>`};
+
+function media(r){
+  if(r.collage) return `<div class="collage">${r.collage.map(s=>`<div class="pol"><img src="${s}" alt="" loading="lazy"></div>`).join("")}</div>`;
+  if(r.bday) return `<div class="bday">${bdaySVG}</div>`;
+  if(r.ill) return `<div class="bday">${ILL[r.ill]}</div>`;
+  return `<div class="photo"><img src="${r.img}" alt="" loading="lazy" onerror="this.remove()"></div>`;
+}
+
+const pages = [];
+pages.push(`<div class="leaf cover"><div class="face front"><div class="page">
+  <div class="arch"><img src="images/7968.jpg" alt="Atul and Shubhangi"></div>
+  <h1>Why do I want to marry<em>Shubhangi?</em></h1>
+  <div class="hint">Tap to open</div></div></div><div class="face back"></div></div>`);
+reasons.forEach((r,i)=>pages.push(`<div class="leaf${r.long?" long":""}"><div class="face front"><div class="page">
+  ${media(r)}<div class="label">Reason ${pad(i+1)}</div>
+  <div class="text">${r.t.map(p=>`<p>${p}</p>`).join("")}</div></div></div><div class="face back"></div></div>`));
+pages.push(`<div class="leaf proposal"><div class="face front"><div class="page" id="final">
+  <div class="collage"><div class="pol"><img src="images/8023.jpg" alt=""></div><div class="pol"><img src="images/8182.jpg" alt=""></div><div class="pol"><img src="images/8008.jpg" alt=""></div></div>
+  <div class="sig">&mdash; Atul</div></div></div><div class="face back"></div></div>`);
+
+const stage = document.getElementById("stage");
+stage.innerHTML = pages.join("");
+const leaves = [...stage.querySelectorAll(".leaf")];
+leaves.forEach((l,i)=>l.style.zIndex = leaves.length - i);
+let cur = Math.min(Math.max(parseInt((location.hash.match(/p=(\d+)/)||[])[1])||0,0),leaves.length-1);
+
+function render(){
+  leaves.forEach((l,i)=>l.classList.toggle("flipped", i < cur));
+  document.getElementById("prev").disabled = cur===0;
+  document.getElementById("next").disabled = cur===leaves.length-1;
+  document.getElementById("count").textContent =
+    cur===0 ? "Cover" : cur===leaves.length-1 ? "With love" : `${cur} of ${N}`;
+}
+const go = d => { const n = Math.min(Math.max(cur+d,0),leaves.length-1); if(n!==cur){cur=n;render();} };
+document.getElementById("next").onclick = ()=>go(1);
+document.getElementById("prev").onclick = ()=>go(-1);
+leaves.forEach(l=>l.addEventListener("click",e=>{
+  if(e.target.closest("button")) return;
+  const r = l.getBoundingClientRect();
+  go(e.clientX - r.left < r.width*0.33 ? -1 : 1);
+}));
+addEventListener("keydown",e=>{ if(e.key==="ArrowRight"||e.key===" ") go(1); if(e.key==="ArrowLeft") go(-1); });
+let sx=null;
+stage.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+stage.addEventListener("touchend",e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>45){ go(dx<0?1:-1); e.preventDefault(); } sx=null; });
+render();
+
+/* background hearts */
+const fl = document.getElementById("float");
+for(let i=0;i<14;i++){ const s=document.createElement("span"); s.textContent="\u2665";
+  s.style.left=Math.random()*100+"%"; s.style.fontSize=(10+Math.random()*18)+"px";
+  s.style.animationDuration=(14+Math.random()*16)+"s"; s.style.animationDelay=(-Math.random()*25)+"s"; fl.appendChild(s); }
+</script>
+</body>
+</html>

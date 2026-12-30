@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<!-- Web accent photos are from Unsplash (free to use under the Unsplash License). -->
 <style>
   :root{
     --paper:#fdf8f1; --paper-edge:#efe3d3; --ink:#3a2a2a; --muted:#8a6f6a;
@@ -109,20 +108,20 @@
 <script>
 const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`;
 const reasons = [
-  {img:"images/7968.jpg", t:["I really like being with her. Even when we are fighting, I feel like I want to stay close to her. I feel I could be myself around her."]},
-  {img:"images/8126.jpg", t:["I like that I can hear her scold me. People generally are scared of me, but she is not. I like that."]},
-  {img:"images/7966.jpg", t:["I like that she is so courageous and can speak her mind. I respect her for sharing what she is feeling without worrying about the consequences."]},
-  {img:"images/8182.jpg", long:1, t:["I like that I cannot bear to see her cry. Something happened to me both times she started crying. I felt my gut told me at that moment that I want to take care of her. I want to provide for her. I am ready to take responsibility for her."]},
-  {img:"images/8023.jpg", long:1, t:["I like that she is so sincere and disciplined about her work. While I do think she is laid back, I feel I could rely on her to put in the effort when there is a stressful situation or when life demands it.","I like that I am able to see her as an extension of me. Like she could be my support in difficult times."]},
-  {img:"images/8008.jpg", t:["I like that she is fun, extroverted and loud. I feel we would balance each other in a very good way."]},
-  {collage:["images/7966.jpg","images/8126.jpg","images/8182.jpg"], long:1, t:["I like that I am so attracted to her. That I find myself looking at her photos multiple times a day. That I would rather delete an important photo on my phone than delete her photo, if there is a space constraint."]},
-  {img:U("photo-1605302977140-6572a4421aef"), long:1, t:["I was doubting her values. I was so wrong. I like that she has such a nice bond with her chachu and that she trusts them so much.","I like that while she cribs about her parents, she loves them so much. That she wants to make them enjoy life. I like that she thinks about her parents\u2019 happiness to such an extent."]},
+  {img:"images/fsr.jpg", t:["I really like being with her. Even when we are fighting, I feel like I want to stay close to her. I feel I could be myself around her."]},
+  {collage:["images/8126.jpg","images/7966.jpg","images/7512.jpg"], long:1, t:["I like that I am so attracted to her. That I find myself looking at her photos multiple times a day. That I would rather delete an important photo on my phone than delete her photo, if there is a space constraint."]},
+  {img:"images/8062.jpg", t:["I like that she is fun, extroverted and loud. I feel we would balance each other in a very good way."]},
+  {img:"images/7566.jpg", pos:"50% 70%", t:["I like that she is so courageous and can speak her mind. I respect her for sharing what she is feeling without worrying about the consequences."]},
+  {img:"images/7968.jpg", t:["I like that I can hear her scold me. People generally are scared of me, but she is not. I like that."]},
+  {img:"images/8099.jpg", long:1, t:["I like that she is so sincere and disciplined about her work. While I do think she is laid back, I feel I could rely on her to put in the effort when there is a stressful situation or when life demands it.","I like that I am able to see her as an extension of me. Like she could be my support in difficult times."]},
+  {img:"images/8023.jpg", long:1, t:["I was doubting her values. I was so wrong. I like that she has such a nice bond with her chachu and that she trusts them so much.","I like that while she cribs about her parents, she loves them so much. That she wants to make them enjoy life. I like that she thinks about her parents\u2019 happiness to such an extent."]},
+  {img:"images/8008.jpg", t:["I like that she is religious. I thought she was not."]},
   {img:"images/8176.jpg", t:["While being modern, I like that she says that she wants to be dependent on her partner."]},
-  {ill:"hills", t:["I like that we have different interests on the surface level but the same interests at the core. I believe we both would be active, would want to go out and do stuff on weekends rather than sitting on our couch."]},
-  {ill:"diya", t:["I like that she is religious. I thought she was not."]},
-  {ill:"car", t:["I like that we both like adrenaline. We both like to drive fast. It feels like she would be open to fun and adventure and would not limit me."]},
+  {img:"images/8182.jpg", long:1, t:["I like that I cannot bear to see her cry. Something happened to me both times she started crying. I felt my gut told me at that moment that I want to take care of her. I want to provide for her. I am ready to take responsibility for her."]},
+  {img:"images/8126.jpg", t:["I like that we have different interests on the surface level but the same interests at the core. I believe we both would be active, would want to go out and do stuff on weekends rather than sitting on our couch."]},
+  {img:"images/7481.jpg", t:["I like that we both like adrenaline. We both like to drive fast. It feels like she would be open to fun and adventure and would not limit me."]},
   {bday:1, t:["I like that she made me a birthday card."]},
-  {ill:"globe", t:["I like that I am excited to marry her and to be with her. I like that I am excited about travelling the world with her."]},
+  {img:"images/7512.jpg", t:["I like that I am excited to marry her and to be with her. I like that I am excited about travelling the world with her."]},
 ];
 
 const N = reasons.length;
@@ -186,19 +185,19 @@ function media(r){
   if(r.collage) return `<div class="collage">${r.collage.map(s=>`<div class="pol"><img src="${s}" alt="" loading="lazy"></div>`).join("")}</div>`;
   if(r.bday) return `<div class="bday">${bdaySVG}</div>`;
   if(r.ill) return `<div class="bday">${ILL[r.ill]}</div>`;
-  return `<div class="photo"><img src="${r.img}" alt="" loading="lazy" onerror="this.remove()"></div>`;
+  return `<div class="photo"><img src="${r.img}" alt="" loading="lazy"${r.pos?` style="object-position:${r.pos}"`:""}></div>`;
 }
 
 const pages = [];
 pages.push(`<div class="leaf cover"><div class="face front"><div class="page">
-  <div class="arch"><img src="images/7968.jpg" alt="Atul and Shubhangi"></div>
+  <div class="arch"><img src="images/7607.jpg" alt="Shubhangi"></div>
   <h1>Why do I want to marry<em>Shubhangi?</em></h1>
   <div class="hint">Tap to open</div></div></div><div class="face back"></div></div>`);
 reasons.forEach((r,i)=>pages.push(`<div class="leaf${r.long?" long":""}"><div class="face front"><div class="page">
   ${media(r)}<div class="label">Reason ${pad(i+1)}</div>
   <div class="text">${r.t.map(p=>`<p>${p}</p>`).join("")}</div></div></div><div class="face back"></div></div>`));
 pages.push(`<div class="leaf proposal"><div class="face front"><div class="page" id="final">
-  <div class="collage"><div class="pol"><img src="images/8023.jpg" alt=""></div><div class="pol"><img src="images/8182.jpg" alt=""></div><div class="pol"><img src="images/8008.jpg" alt=""></div></div>
+  <div class="collage"><div class="pol"><img src="images/8008.jpg" alt=""></div><div class="pol"><img src="images/8182.jpg" alt=""></div><div class="pol"><img src="images/7968.jpg" alt=""></div></div>
   <div class="sig">&mdash; Atul</div></div></div><div class="face back"></div></div>`);
 
 const stage = document.getElementById("stage");
